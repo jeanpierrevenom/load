@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>CargaSul Connect - Conectando o Sul com Eficiência</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .bg-gradient-custom {
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f8fafc 100%);
+        }
+    </style>
+</head>
+<body class="bg-gradient-custom min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="relative">
+                        <div class="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all">
+                            <i class="fas fa-truck text-white text-lg"></i>
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full border-2 border-white"></div>
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-800 to-blue-600 bg-clip-text text-transparent">
+                            CargaSul
+                        </h1>
+                        <p class="text-[10px] md:text-xs text-slate-500 -mt-1 tracking-wider">CONNECT</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="index.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-blue-50 text-blue-700 transition-all">
+                        <i class="fas fa-home w-4 h-4"></i>
+                        Início
+                    </a>
+                    <a href="cargas.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-truck w-4 h-4"></i>
+                        Cargas
+                    </a>
+                    <a href="motoristas.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-user w-4 h-4"></i>
+                        Motoristas
+                    </a>
+                    <a href="transportadoras.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-building w-4 h-4"></i>
+                        Transportadoras
+                    </a>
+                    <a href="patrocinadores.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-handshake w-4 h-4"></i>
+                        Colaboradores
+                    </a>
+                    <a href="#" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-chart-pie w-4 h-4"></i>
+                        Meu Painel
+                    </a>
+                </nav>
+
+                <!-- Right Side -->
+                <div class="flex items-center gap-3">
+                    
+                    <!-- Botão Publicar Carga -->
+                    <a href="#" class="hidden sm:flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-lg shadow-orange-500/20 px-4 py-2 rounded-xl text-sm font-medium transition-all">
+                        <i class="fas fa-plus w-4 h-4"></i>
+                        Publicar Carga
+                    </a>
+                    
+                    <!-- User Menu -->
+                    <div class="relative" id="userMenuContainer">
+                        <button id="userMenuButton" class="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-100 transition-all">
+                            <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center text-white text-sm font-semibold">
+                                J
+                            </div>
+                            <i class="fas fa-chevron-down w-4 h-4 text-slate-400 text-xs"></i>
+                        </button>
+                        
+                        <!-- Dropdown Menu -->
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50">
+                            <div class="px-3 py-2">
+                                <p class="text-sm font-medium">João Silva</p>
+                                <p class="text-xs text-slate-500 truncate">joao@email.com</p>
+                            </div>
+                            <div class="border-t border-slate-200 my-1"></div>
+                            <a href="#" class="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 cursor-pointer">
+                                <i class="fas fa-user w-4 h-4"></i>
+                                Meu Painel
+                            </a>
+                            <a href="#" class="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 cursor-pointer">
+                                <i class="fas fa-building w-4 h-4"></i>
+                                Meu Perfil
+                            </a>
+                            <div class="border-t border-slate-200 my-1"></div>
+                            <button class="flex items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-slate-100 w-full text-left">
+                                <i class="fas fa-sign-out-alt w-4 h-4"></i>
+                                Sair
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100 transition-all">
+                        <i class="fas fa-bars w-5 h-5 text-slate-600"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="md:hidden border-t border-slate-200/50 bg-white/95 backdrop-blur-xl hidden">
+            <nav class="px-4 py-4 space-y-1">
+                <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-50 text-blue-700">
+                    <i class="fas fa-home w-5 h-5"></i>
+                    Início
+                </a>
+                <a href="cargas.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors">
+                    <i class="fas fa-truck w-5 h-5 text-slate-500"></i>
+                    Cargas
+                </a>
+                <a href="motoristas.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors">
+                    <i class="fas fa-user w-5 h-5 text-slate-500"></i>
+                    Motoristas
+                </a>
+                <a href="transportadoras.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors">
+                    <i class="fas fa-building w-5 h-5 text-slate-500"></i>
+                    Transportadoras
+                </a>
+                <a href="patrocinadores.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors">
+                    <i class="fas fa-handshake w-5 h-5 text-slate-500"></i>
+                    Colaboradores
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors">
+                    <i class="fas fa-chart-pie w-5 h-5 text-slate-500"></i>
+                    Meu Painel
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-orange-50 text-orange-700">
+                    <i class="fas fa-plus w-5 h-5"></i>
+                    Publicar Carga
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content - Hero Section -->
+    <main class="flex-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="text-center lg:text-left">
+                    <div class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-6">
+                        🌎 Conectando o Sul
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-900 via-blue-700 to-blue-600 leading-tight mb-6">
+                        Conectando o Sul com Eficiência
+                    </h1>
+                    
+                    <p class="text-lg md:text-xl text-slate-600 mb-8 max-w-2xl mx-auto lg:mx-0">
+                        A plataforma regional que une transportadoras e caminhoneiros do Paraná e Santa Catarina de forma inteligente e segura.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="cargas.html" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-xl shadow-blue-500/30 transition-all transform hover:scale-105">
+                            <i class="fas fa-search"></i>
+                            Ver Cargas Disponíveis
+                        </a>
+                        <a href="#" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-xl shadow-orange-500/30 transition-all transform hover:scale-105">
+                            <i class="fas fa-plus"></i>
+                            Publicar Carga
+                        </a>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-4 mt-12 max-w-md mx-auto lg:mx-0">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-blue-600">500+</div>
+                            <div class="text-sm text-slate-500">Cargas/mês</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-blue-600">300+</div>
+                            <div class="text-sm text-slate-500">Motoristas</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-blue-600">150+</div>
+                            <div class="text-sm text-slate-500">Empresas</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Illustration -->
+                <div class="hidden lg:block relative">
+                    <div class="relative z-10">
+                        <img src="https://placehold.co/600x400/1e40af/white?text=CargaSul+Connect" alt="CargaSul Connect" class="rounded-2xl shadow-2xl">
+                        <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl">
+                            <i class="fas fa-truck text-blue-600 text-3xl mb-2"></i>
+                            <p class="font-bold text-slate-800">PR + SC</p>
+                            <p class="text-sm text-slate-500">Cobertura regional</p>
+                        </div>
+                    </div>
+                    <div class="absolute top-1/2 -translate-y-1/2 -right-4 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Features Section -->
+        <div class="bg-white/50 backdrop-blur-sm py-16 mt-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center text-slate-800 mb-12">Por que escolher a CargaSul Connect?</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all">
+                        <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-shield-alt text-blue-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Segurança</h3>
+                        <p class="text-slate-600">Verificação de documentos e histórico para sua tranquilidade</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all">
+                        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-bolt text-green-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Eficiência</h3>
+                        <p class="text-slate-600">Combine cargas rapidamente com nossa plataforma inteligente</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all">
+                        <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-handshake text-orange-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Confiança</h3>
+                        <p class="text-slate-600">Empresas e motoristas verificados do Paraná e Santa Catarina</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer com Patrocinadores (igual ao print) -->
+    <footer class="bg-slate-900 text-slate-400">
+        <!-- Seção de Colaboradores/Patrocinadores -->
+        <div class="bg-slate-800 border-t border-slate-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <h4 class="text-white font-semibold text-center text-2xl mb-8">Colaboradores</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Patrocinador 1 - Bavaresco (igual ao print) -->
+                    <div class="bg-slate-700/50 rounded-2xl p-6 hover:bg-slate-700 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-20 h-20 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center shadow-lg">
+                                <span class="text-white font-bold text-2xl">B</span>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold text-xl">Bavaresco</h5>
+                                <p class="text-sm text-slate-300">SUPERMERCADOS</p>
+                                <p class="text-xs text-slate-400 mt-1">VINHO DE MAR FERROL & VINHO FOR MINORO</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-xs text-slate-400">Ordem: 1 • Status: Ativo</span>
+                            <a href="#" class="text-blue-400 hover:text-blue-300 text-sm flex items-center gap-1">
+                                Ver no Maps <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Patrocinador 2 - Ipiranga (igual ao print) -->
+                    <div class="bg-slate-700/50 rounded-2xl p-6 hover:bg-slate-700 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-20 h-20 bg-gradient-to-br from-orange-600 to-orange-800 rounded-xl flex items-center justify-center shadow-lg">
+                                <span class="text-white font-bold text-2xl">I</span>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold text-xl">Ipiranga</h5>
+                                <p class="text-sm text-slate-300">Lavanderia & Posto</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-xs text-slate-400">Ordem: 2 • Status: Ativo</span>
+                            <a href="#" class="text-blue-400 hover:text-blue-300 text-sm flex items-center gap-1">
+                                Ver no Maps <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Patrocinador 3 - Exemplo adicional -->
+                    <div class="bg-slate-700/50 rounded-2xl p-6 hover:bg-slate-700 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-20 h-20 bg-gradient-to-br from-green-600 to-green-800 rounded-xl flex items-center justify-center shadow-lg">
+                                <span class="text-white font-bold text-2xl">T</span>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold text-xl">Transportes Sul</h5>
+                                <p class="text-sm text-slate-300">LOGÍSTICA</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-xs text-slate-400">Ordem: 3 • Status: Ativo</span>
+                            <a href="#" class="text-blue-400 hover:text-blue-300 text-sm flex items-center gap-1">
+                                Ver no Maps <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Link para gerenciar patrocinadores (admin) -->
+                <div class="text-center mt-8">
+                    <a href="patrocinadores.html" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-medium transition-all">
+                        <i class="fas fa-cog"></i>
+                        Gerenciar Patrocinadores
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer inferior -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-truck text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">CargaSul Connect</h3>
+                            <p class="text-xs text-slate-500">Conectando o Sul</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md">
+                        Plataforma regional de fretes conectando transportadoras e caminhoneiros 
+                        do Paraná e Santa Catarina com eficiência e confiança.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="cargas.html" class="hover:text-white transition-colors">Buscar Cargas</a></li>
+                        <li><a href="motoristas.html" class="hover:text-white transition-colors">Motoristas</a></li>
+                        <li><a href="transportadoras.html" class="hover:text-white transition-colors">Transportadoras</a></li>
+                        <li><a href="patrocinadores.html" class="hover:text-white transition-colors">Colaboradores</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contato</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>contato@cargasul.com.br</li>
+                        <li>(41) 99999-0000</li>
+                        <li>Paranaguá - PR</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-sm">
+                <p>© 2026 CargaSul Connect. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = mobileMenuBtn.querySelector('i');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+        
+        // User dropdown toggle
+        const userMenuButton = document.getElementById('userMenuButton');
+        const userDropdown = document.getElementById('userDropdown');
+        
+        userMenuButton.addEventListener('click', function(e) {
+            e.stopPropagation();
+            userDropdown.classList.toggle('hidden');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!userMenuButton.contains(e.target) && !userDropdown.contains(e.target)) {
+                userDropdown.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

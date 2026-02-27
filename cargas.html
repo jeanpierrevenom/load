@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Cargas Disponíveis - CargaSul Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .bg-gradient-custom {
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f8fafc 100%);
+        }
+        
+        .carga-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .carga-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .tipo-badge {
+            @apply px-2 py-1 rounded-full text-xs font-medium;
+        }
+    </style>
+</head>
+<body class="bg-gradient-custom min-h-screen">
+
+    <!-- Header (mesmo do index, com link para patrocinadores) -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="relative">
+                        <div class="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all">
+                            <i class="fas fa-truck text-white text-lg"></i>
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full border-2 border-white"></div>
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-800 to-blue-600 bg-clip-text text-transparent">
+                            CargaSul
+                        </h1>
+                        <p class="text-[10px] md:text-xs text-slate-500 -mt-1 tracking-wider">CONNECT</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="index.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-home"></i>
+                        Início
+                    </a>
+                    <a href="cargas.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-blue-50 text-blue-700 transition-all">
+                        <i class="fas fa-truck"></i>
+                        Cargas
+                    </a>
+                    <a href="motoristas.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-user"></i>
+                        Motoristas
+                    </a>
+                    <a href="transportadoras.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-building"></i>
+                        Transportadoras
+                    </a>
+                    <a href="patrocinadores.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-handshake"></i>
+                        Colaboradores
+                    </a>
+                    <a href="#" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-chart-pie"></i>
+                        Meu Painel
+                    </a>
+                </nav>
+
+                <!-- Right Side -->
+                <div class="flex items-center gap-3">
+                    <a href="#" class="hidden sm:flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-lg shadow-orange-500/20 px-4 py-2 rounded-xl text-sm font-medium transition-all">
+                        <i class="fas fa-plus"></i>
+                        Publicar Carga
+                    </a>
+                    
+                    <div class="relative" id="userMenuContainer">
+                        <button id="userMenuButton" class="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-100 transition-all">
+                            <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center text-white text-sm font-semibold">
+                                J
+                            </div>
+                            <i class="fas fa-chevron-down w-4 h-4 text-slate-400 text-xs"></i>
+                        </button>
+                        
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50">
+                            <div class="px-3 py-2">
+                                <p class="text-sm font-medium">João Silva</p>
+                                <p class="text-xs text-slate-500 truncate">joao@email.com</p>
+                            </div>
+                            <div class="border-t border-slate-200 my-1"></div>
+                            <a href="#" class="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 cursor-pointer">
+                                <i class="fas fa-user w-4 h-4"></i>
+                                Meu Painel
+                            </a>
+                            <a href="#" class="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 cursor-pointer">
+                                <i class="fas fa-building w-4 h-4"></i>
+                                Meu Perfil
+                            </a>
+                            <div class="border-t border-slate-200 my-1"></div>
+                            <button class="flex items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-slate-100 w-full text-left">
+                                <i class="fas fa-sign-out-alt w-4 h-4"></i>
+                                Sair
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100">
+                        <i class="fas fa-bars text-slate-600"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden border-t border-slate-200/50 bg-white/95 backdrop-blur-xl hidden">
+            <nav class="px-4 py-4 space-y-1">
+                <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fas fa-home text-slate-500"></i>
+                    Início
+                </a>
+                <a href="cargas.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-50 text-blue-700">
+                    <i class="fas fa-truck"></i>
+                    Cargas
+                </a>
+                <a href="motoristas.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fas fa-user text-slate-500"></i>
+                    Motoristas
+                </a>
+                <a href="transportadoras.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fas fa-building text-slate-500"></i>
+                    Transportadoras
+                </a>
+                <a href="patrocinadores.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fas fa-handshake text-slate-500"></i>
+                    Colaboradores
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fas fa-chart-pie text-slate-500"></i>
+                    Meu Painel
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-orange-50 text-orange-700">
+                    <i class="fas fa-plus"></i>
+                    Publicar Carga
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+        
+        <!-- Breadcrumb -->
+        <div class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+            <a href="index.html" class="hover:text-blue-600">Início</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <span class="text-slate-800 font-medium">Cargas Disponíveis</span>
+        </div>
+
+        <!-- Cabeçalho -->
+        <div class="mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800">Cargas Disponíveis</h1>
+            <p class="text-slate-600 mt-2">Encontre fretes disponíveis no Paraná e Santa Catarina</p>
+        </div>
+
+        <!-- Filtros -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="col-span-1 md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-700 mb-2">
+                        <i class="fas fa-search text-slate-400 mr-1"></i>
+                        Buscar
+                    </label>
+                    <input type="text" id="searchInput"
+                           placeholder="Buscar por cidade ou título..." 
+                           class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">
+                        <i class="fas fa-map-marker-alt text-slate-400 mr-1"></i>
+                        Estado
+                    </label>
+                    <select id="estadoFilter" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="">Todos os Estados</option>
+                        <option value="PR">Paraná</option>
+                        <option value="SC">Santa Catarina</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">
+                        <i class="fas fa-box text-slate-400 mr-1"></i>
+                        Tipo de Carga
+                    </label>
+                    <select id="tipoFilter" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="">Todos os Tipos</option>
+                        <option value="graos">Grãos</option>
+                        <option value="carnes">Carnes</option>
+                        <option value="texteis">Têxteis</option>
+                        <option value="moveis">Móveis</option>
+                        <option value="madeira">Madeira</option>
+                        <option value="refrigerados">Refrigerados</option>
+                        <option value="quimicos">Químicos</option>
+                        <option value="geral">Carga Geral</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center mt-4 pt-4 border-t border-slate-200">
+                <button id="clearFilters" class="text-sm text-slate-500 hover:text-slate-700">
+                    <i class="fas fa-times mr-1"></i>
+                    Limpar Filtros
+                </button>
+                <span class="text-sm text-slate-500" id="resultCount">Carregando...</span>
+            </div>
+        </div>
+
+        <!-- Lista de Cargas -->
+        <div id="cargasContainer" class="space-y-4"></div>
+
+        <!-- Mensagem de Nenhuma Carga -->
+        <div id="noResultsMessage" class="text-center py-16 bg-white rounded-2xl shadow-sm hidden">
+            <div class="w-24 h-24 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-truck text-slate-400 text-4xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-slate-700 mb-2">Nenhuma carga encontrada</h3>
+            <p class="text-slate-500 mb-6">Tente ajustar seus filtros ou verificar novamente mais tarde</p>
+            <a href="#" class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-3 rounded-xl font-medium shadow-lg shadow-orange-500/30">
+                <i class="fas fa-plus"></i>
+                Publicar uma Carga
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer com Patrocinadores (igual ao index) -->
+    <footer class="bg-slate-900 text-slate-400">
+        <!-- Seção de Colaboradores/Patrocinadores -->
+        <div class="bg-slate-800 border-t border-slate-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <h4 class="text-white font-semibold text-center text-2xl mb-8">Colaboradores</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Patrocinador 1 - Bavaresco -->
+                    <div class="bg-slate-700/50 rounded-2xl p-6 hover:bg-slate-700 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-20 h-20 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center shadow-lg">
+                                <span class="text-white font-bold text-2xl">B</span>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold text-xl">Bavaresco</h5>
+                                <p class="text-sm text-slate-300">SUPERMERCADOS</p>
+                                <p class="text-xs text-slate-400 mt-1">VINHO DE MAR FERROL & VINHO FOR MINORO</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-xs text-slate-400">Ordem: 1 • Status: Ativo</span>
+                            <a href="#" class="text-blue-400 hover:text-blue-300 text-sm flex items-center gap-1">
+                                Ver no Maps <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Patrocinador 2 - Ipiranga -->
+                    <div class="bg-slate-700/50 rounded-2xl p-6 hover:bg-slate-700 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-20 h-20 bg-gradient-to-br from-orange-600 to-orange-800 rounded-xl flex items-center justify-center shadow-lg">
+                                <span class="text-white font-bold text-2xl">I</span>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold text-xl">Ipiranga</h5>
+                                <p class="text-sm text-slate-300">Lavanderia & Posto</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-xs text-slate-400">Ordem: 2 • Status: Ativo</span>
+                            <a href="#" class="text-blue-400 hover:text-blue-300 text-sm flex items-center gap-1">
+                                Ver no Maps <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Patrocinador 3 - Exemplo adicional -->
+                    <div class="bg-slate-700/50 rounded-2xl p-6 hover:bg-slate-700 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-20 h-20 bg-gradient-to-br from-green-600 to-green-800 rounded-xl flex items-center justify-center shadow-lg">
+                                <span class="text-white font-bold text-2xl">T</span>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold text-xl">Transportes Sul</h5>
+                                <p class="text-sm text-slate-300">LOGÍSTICA</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-xs text-slate-400">Ordem: 3 • Status: Ativo</span>
+                            <a href="#" class="text-blue-400 hover:text-blue-300 text-sm flex items-center gap-1">
+                                Ver no Maps <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Link para gerenciar patrocinadores -->
+                <div class="text-center mt-8">
+                    <a href="patrocinadores.html" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-medium transition-all">
+                        <i class="fas fa-cog"></i>
+                        Ver todos os Colaboradores
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer inferior -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-truck text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">CargaSul Connect</h3>
+                            <p class="text-xs text-slate-500">Conectando o Sul</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md">
+                        Plataforma regional de fretes conectando transportadoras e caminhoneiros 
+                        do Paraná e Santa Catarina com eficiência e confiança.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="cargas.html" class="hover:text-white transition-colors">Buscar Cargas</a></li>
+                        <li><a href="motoristas.html" class="hover:text-white transition-colors">Motoristas</a></li>
+                        <li><a href="transportadoras.html" class="hover:text-white transition-colors">Transportadoras</a></li>
+                        <li><a href="patrocinadores.html" class="hover:text-white transition-colors">Colaboradores</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contato</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>contato@cargasul.com.br</li>
+                        <li>(41) 99999-0000</li>
+                        <li>Paranaguá - PR</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-sm">
+                <p>© 2026 CargaSul Connect. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dados mockados
+        const cargasMock = [
+            {
+                id: 1,
+                titulo: "Soja para exportação",
+                origem_cidade: "Cascavel",
+                origem_estado: "PR",
+                destino_cidade: "Paranaguá",
+                destino_estado: "PR",
+                tipo_carga: "graos",
+                peso_kg: 28000,
+                tipo_veiculo: "carreta",
+                valor_frete: 4500,
+                data_coleta: "2024-03-15"
+            },
+            {
+                id: 2,
+                titulo: "Carne bovina refrigerada",
+                origem_cidade: "Chapecó",
+                origem_estado: "SC",
+                destino_cidade: "São Paulo",
+                destino_estado: "SP",
+                tipo_carga: "carnes",
+                peso_kg: 15000,
+                tipo_veiculo: "bitrem",
+                valor_frete: 6800,
+                data_coleta: "2024-03-16"
+            },
+            {
+                id: 3,
+                titulo: "Móveis planejados",
+                origem_cidade: "São Bento do Sul",
+                origem_estado: "SC",
+                destino_cidade: "Curitiba",
+                destino_estado: "PR",
+                tipo_carga: "moveis",
+                peso_kg: 8000,
+                tipo_veiculo: "truck",
+                valor_frete: 3200,
+                data_coleta: "2024-03-14"
+            },
+            {
+                id: 4,
+                titulo: "Produtos têxteis",
+                origem_cidade: "Maringá",
+                origem_estado: "PR",
+                destino_cidade: "Blumenau",
+                destino_estado: "SC",
+                tipo_carga: "texteis",
+                peso_kg: 5000,
+                tipo_veiculo: "toco",
+                valor_frete: 2100,
+                data_coleta: "2024-03-15"
+            },
+            {
+                id: 5,
+                titulo: "Madeira tratada",
+                origem_cidade: "União da Vitória",
+                origem_estado: "PR",
+                destino_cidade: "Joinville",
+                destino_estado: "SC",
+                tipo_carga: "madeira",
+                peso_kg: 25000,
+                tipo_veiculo: "rodotrem",
+                valor_frete: 5500,
+                data_coleta: "2024-03-17"
+            },
+            {
+                id: 6,
+                titulo: "Carga frigorificada - frangos",
+                origem_cidade: "Concórdia",
+                origem_estado: "SC",
+                destino_cidade: "Florianópolis",
+                destino_estado: "SC",
+                tipo_carga: "refrigerados",
+                peso_kg: 12000,
+                tipo_veiculo: "carreta",
+                valor_frete: 4100,
+                data_coleta: "2024-03-15"
+            }
+        ];
+
+        function getTipoCargaLabel(tipo) {
+            const tipos = {
+                'graos': 'Grãos', 'carnes': 'Carnes', 'texteis': 'Têxteis',
+                'moveis': 'Móveis', 'madeira': 'Madeira', 'refrigerados': 'Refrigerados',
+                'quimicos': 'Químicos', 'geral': 'Carga Geral'
+            };
+            return tipos[tipo] || tipo;
+        }
+
+        function getTipoVeiculoLabel(tipo) {
+            const tipos = {
+                'truck': 'Truck', 'carreta': 'Carreta', 'bitrem': 'Bitrem',
+                'rodotrem': 'Rodotrem', 'toco': 'Toco', 'van': 'Van'
+            };
+            return tipos[tipo] || tipo;
+        }
+
+        function formatarPeso(kg) {
+            return kg >= 1000 ? (kg / 1000).toFixed(1) + ' t' : kg + ' kg';
+        }
+
+        function formatarValor(valor) {
+            return 'R$ ' + valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function criarCargaCard(carga) {
+            return `
+                <div class="carga-card bg-white rounded-2xl shadow-md p-6 border border-slate-100">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800">${carga.titulo}</h3>
+                                    <div class="flex items-center gap-2 mt-1">
+                                        <span class="tipo-badge bg-blue-100 text-blue-700">${getTipoCargaLabel(carga.tipo_carga)}</span>
+                                        <span class="tipo-badge bg-slate-100 text-slate-600">${getTipoVeiculoLabel(carga.tipo_veiculo)}</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-2xl font-bold text-green-600">${formatarValor(carga.valor_frete)}</div>
+                                    <div class="text-sm text-slate-500">${formatarPeso(carga.peso_kg)}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-map-marker-alt text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-500">Origem</p>
+                                        <p class="font-medium">${carga.origem_cidade}, ${carga.origem_estado}</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-flag-checkered text-orange-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-500">Destino</p>
+                                        <p class="font-medium">${carga.destino_cidade}, ${carga.destino_estado}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-row lg:flex-col gap-2 justify-end">
+                            <button class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium text-sm transition-all">Ver Detalhes</button>
+                            <button class="px-6 py-2 border border-blue-600 text-blue-600 hover:bg-blue-50 rounded-lg font-medium text-sm transition-all">Propor Frete</button>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-sm">
+                        <div class="flex items-center gap-2 text-slate-500">
+                            <i class="far fa-calendar"></i>
+                            Coleta: ${new Date(carga.data_coleta).toLocaleDateString('pt-BR')}
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-eye text-slate-400"></i>
+                            <span class="text-slate-500">ID: #${carga.id}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        let filtros = { busca: '', estado: '', tipo: '' };
+
+        function filtrarCargas() {
+            return cargasMock.filter(carga => {
+                if (filtros.busca) {
+                    const buscaLower = filtros.busca.toLowerCase();
+                    if (!carga.titulo.toLowerCase().includes(buscaLower) &&
+                        !carga.origem_cidade.toLowerCase().includes(buscaLower) &&
+                        !carga.destino_cidade.toLowerCase().includes(buscaLower)) return false;
+                }
+                if (filtros.estado && carga.origem_estado !== filtros.estado && carga.destino_estado !== filtros.estado) return false;
+                if (filtros.tipo && carga.tipo_carga !== filtros.tipo) return false;
+                return true;
+            });
+        }
+
+        function renderizarCargas() {
+            const cargasFiltradas = filtrarCargas();
+            const container = document.getElementById('cargasContainer');
+            const noResults = document.getElementById('noResultsMessage');
+            const resultCount = document.getElementById('resultCount');
+
+            if (cargasFiltradas.length === 0) {
+                container.innerHTML = '';
+                noResults.classList.remove('hidden');
+                resultCount.textContent = 'Mostrando 0 cargas';
+            } else {
+                container.innerHTML = cargasFiltradas.map(criarCargaCard).join('');
+                noResults.classList.add('hidden');
+                resultCount.textContent = `Mostrando ${cargasFiltradas.length} carga${cargasFiltradas.length > 1 ? 's' : ''}`;
+            }
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            filtros.busca = e.target.value;
+            renderizarCargas();
+        });
+
+        document.getElementById('estadoFilter').addEventListener('change', (e) => {
+            filtros.estado = e.target.value;
+            renderizarCargas();
+        });
+
+        document.getElementById('tipoFilter').addEventListener('change', (e) => {
+            filtros.tipo = e.target.value;
+            renderizarCargas();
+        });
+
+        document.getElementById('clearFilters').addEventListener('click', () => {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('estadoFilter').value = '';
+            document.getElementById('tipoFilter').value = '';
+            filtros = { busca: '', estado: '', tipo: '' };
+            renderizarCargas();
+        });
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = mobileMenuBtn.querySelector('i');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // User dropdown
+        const userMenuButton = document.getElementById('userMenuButton');
+        const userDropdown = document.getElementById('userDropdown');
+
+        userMenuButton.addEventListener('click', function(e) {
+            e.stopPropagation();
+            userDropdown.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!userMenuButton.contains(e.target) && !userDropdown.contains(e.target)) {
+                userDropdown.classList.add('hidden');
+            }
+        });
+
+        renderizarCargas();
+    </script>
+</body>
+</html>

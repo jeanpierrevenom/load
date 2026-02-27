@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Gerenciar Patrocinadores - CargaSul Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .bg-gradient-custom {
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f8fafc 100%);
+        }
+        
+        .patrocinador-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .patrocinador-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #10b981;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1100;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast.error {
+            background-color: #ef4444;
+        }
+    </style>
+</head>
+<body class="bg-gradient-custom min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="relative">
+                        <div class="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all">
+                            <i class="fas fa-truck text-white text-lg"></i>
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full border-2 border-white"></div>
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-800 to-blue-600 bg-clip-text text-transparent">
+                            CargaSul
+                        </h1>
+                        <p class="text-[10px] md:text-xs text-slate-500 -mt-1 tracking-wider">CONNECT</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="index.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-home"></i>
+                        Início
+                    </a>
+                    <a href="cargas.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-truck"></i>
+                        Cargas
+                    </a>
+                    <a href="motoristas.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-user"></i>
+                        Motoristas
+                    </a>
+                    <a href="transportadoras.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-building"></i>
+                        Transportadoras
+                    </a>
+                    <a href="#" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-blue-50 text-blue-700 transition-all">
+                        <i class="fas fa-handshake"></i>
+                        Patrocinadores
+                    </a>
+                    <a href="#" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-chart-pie"></i>
+                        Meu Painel
+                    </a>
+                </nav>
+
+                <!-- Right Side -->
+                <div class="flex items-center gap-3">
+                    <a href="#" class="hidden sm:flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-lg shadow-orange-500/20 px-4 py-2 rounded-xl text-sm font-medium transition-all">
+                        <i class="fas fa-plus"></i>
+                        Publicar Carga
+                    </a>
+                    
+                    <div class="relative" id="userMenuContainer">
+                        <button id="userMenuButton" class="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-100 transition-all">
+                            <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center text-white text-sm font-semibold">
+                                A
+                            </div>
+                            <i class="fas fa-chevron-down w-4 h-4 text-slate-400 text-xs"></i>
+                        </button>
+                        
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50">
+                            <div class="px-3 py-2">
+                                <p class="text-sm font-medium">Admin Sistema</p>
+                                <p class="text-xs text-slate-500 truncate">admin@cargasul.com.br</p>
+                                <p class="text-xs text-blue-600 mt-1 font-semibold">Administrador</p>
+                            </div>
+                            <div class="border-t border-slate-200 my-1"></div>
+                            <a href="#" class="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 cursor-pointer">
+                                <i class="fas fa-user w-4 h-4"></i>
+                                Meu Painel
+                            </a>
+                            <a href="#" class="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 cursor-pointer">
+                                <i class="fas fa-cog w-4 h-4"></i>
+                                Configurações
+                            </a>
+                            <div class="border-t border-slate-200 my-1"></div>
+                            <button class="flex items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-slate-100 w-full text-left">
+                                <i class="fas fa-sign-out-alt w-4 h-4"></i>
+                                Sair
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100">
+                        <i class="fas fa-bars text-slate-600"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden border-t border-slate-200/50 bg-white/95 backdrop-blur-xl hidden">
+            <nav class="px-4 py-4 space-y-1">
+                <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fas fa-home text-slate-500"></i>
+                    Início
+                </a>
+                <a href="cargas.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fas fa-truck text-slate-500"></i>
+                    Cargas
+                </a>
+                <a href="motoristas.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fas fa-user text-slate-500"></i>
+                    Motoristas
+                </a>
+                <a href="transportadoras.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fas fa-building text-slate-500"></i>
+                    Transportadoras
+                </a>
+                <a href="patrocinadores.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-50 text-blue-700">
+                    <i class="fas fa-handshake"></i>
+                    Patrocinadores
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fas fa-chart-pie text-slate-500"></i>
+                    Meu Painel
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-orange-50 text-orange-700">
+                    <i class="fas fa-plus"></i>
+                    Publicar Carga
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+        
+        <!-- Breadcrumb -->
+        <div class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+            <a href="index.html" class="hover:text-blue-600">Início</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <a href="#" class="hover:text-blue-600">Painel Admin</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <span class="text-slate-800 font-medium">Patrocinadores</span>
+        </div>
+
+        <!-- Cabeçalho da página -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-bold text-slate-800">Gerenciar Patrocinadores</h1>
+                <p class="text-slate-600 mt-2">Adicione e gerencie os patrocinadores da plataforma</p>
+            </div>
+            <button id="addPatrocinadorBtn" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white px-6 py-3 rounded-xl font-medium shadow-lg shadow-green-500/30 transition-all transform hover:scale-105">
+                <i class="fas fa-plus"></i>
+                Novo Patrocinador
+            </button>
+        </div>
+
+        <!-- Lista de Patrocinadores -->
+        <div id="patrocinadoresContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Cards serão inseridos via JavaScript -->
+        </div>
+
+        <!-- Mensagem de Nenhum Patrocinador -->
+        <div id="noResultsMessage" class="text-center py-16 bg-white rounded-2xl shadow-sm hidden">
+            <div class="w-24 h-24 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-handshake text-slate-400 text-4xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-slate-700 mb-2">Nenhum patrocinador cadastrado</h3>
+            <p class="text-slate-500 mb-6">Comece adicionando seu primeiro patrocinador</p>
+            <button id="emptyStateAddBtn" class="inline-flex items-center gap-2 bg-gradient-to-r from-green-600 to-green-700 text-white px-6 py-3 rounded-xl font-medium shadow-lg shadow-green-500/30">
+                <i class="fas fa-plus"></i>
+                Adicionar Patrocinador
+            </button>
+        </div>
+    </main>
+
+    <!-- Modal para Adicionar/Editar Patrocinador -->
+    <div id="patrocinadorModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="modalTitle" class="text-2xl font-bold text-slate-800">Novo Patrocinador</h2>
+                <button id="closeModalBtn" class="text-slate-400 hover:text-slate-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="patrocinadorForm" class="space-y-4">
+                <input type="hidden" id="patrocinadorId">
+                
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">
+                        <i class="fas fa-building text-slate-400 mr-1"></i>
+                        Nome do Patrocinador *
+                    </label>
+                    <input type="text" id="nome" required
+                           placeholder="Ex: Supermercados Bavaresco"
+                           class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">
+                        <i class="fas fa-image text-slate-400 mr-1"></i>
+                        URL do Logo *
+                    </label>
+                    <input type="url" id="logo_url" required
+                           placeholder="https://exemplo.com/logo.png"
+                           class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">
+                        <i class="fas fa-map-marker-alt text-slate-400 mr-1"></i>
+                        URL do Google Maps *
+                    </label>
+                    <input type="url" id="maps_url" required
+                           placeholder="https://maps.google.com/?q=..."
+                           class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">
+                        <i class="fas fa-sort-numeric-down text-slate-400 mr-1"></i>
+                        Ordem de Exibição
+                    </label>
+                    <input type="number" id="ordem" value="0" min="0"
+                           class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <p class="text-xs text-slate-500 mt-1">Números menores aparecem primeiro</p>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <input type="checkbox" id="ativo" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                    <label for="ativo" class="text-sm font-medium text-slate-700">
+                        Patrocinador Ativo
+                    </label>
+                </div>
+                
+                <div class="flex gap-3 pt-4">
+                    <button type="submit" class="flex-1 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-2 rounded-lg font-medium transition-all">
+                        Salvar Patrocinador
+                    </button>
+                    <button type="button" id="cancelModalBtn" class="flex-1 border border-slate-300 text-slate-700 hover:bg-slate-50 py-2 rounded-lg font-medium transition-all">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação para Excluir -->
+    <div id="deleteModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="text-center">
+                <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-exclamation-triangle text-red-600 text-3xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">Confirmar Exclusão</h2>
+                <p class="text-slate-600 mb-6" id="deleteMessage">Tem certeza que deseja excluir este patrocinador?</p>
+                
+                <div class="flex gap-3">
+                    <button id="confirmDeleteBtn" class="flex-1 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white py-2 rounded-lg font-medium transition-all">
+                        Sim, Excluir
+                    </button>
+                    <button id="cancelDeleteBtn" class="flex-1 border border-slate-300 text-slate-700 hover:bg-slate-50 py-2 rounded-lg font-medium transition-all">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="flex items-center gap-3">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Patrocinador salvo com sucesso!</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <p class="text-center text-sm">© 2026 CargaSul Connect. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Schema do Patrocinador
+        const patrocinadorSchema = {
+            name: "Patrocinador",
+            properties: {
+                nome: { type: "string" },
+                logo_url: { type: "string" },
+                maps_url: { type: "string" },
+                ordem: { type: "number", default: 0 },
+                ativo: { type: "boolean", default: true }
+            },
+            required: ["nome", "logo_url", "maps_url"]
+        };
+
+        // Dados mockados (iniciais) baseados no print
+        let patrocinadoresMock = [
+            {
+                id: 1,
+                nome: "Supermercados Bavaresco",
+                logo_url: "https://placehold.co/200x100/1e40af/white?text=Bavaresco",
+                maps_url: "https://maps.google.com/?q=Bavaresco",
+                ordem: 1,
+                ativo: true,
+                descricao: "VENDE MAIS PODEMOS VENDER POR MENOS"
+            },
+            {
+                id: 2,
+                nome: "Lavanderia & Posto Ipiranga",
+                logo_url: "https://placehold.co/200x100/ea580c/white?text=Ipiranga",
+                maps_url: "https://maps.google.com/?q=Ipiranga",
+                ordem: 2,
+                ativo: true
+            }
+        ];
+
+        // API Key e App ID (do seu exemplo)
+        const API_KEY = '47fee375134f4a8ca8dc16ff0461fc19';
+        const APP_ID = '694fd7abe5bea1e7effa2a6a';
+        const API_BASE_URL = `/api/apps/${APP_ID}/entities/Patrocinador`;
+
+        // Verificar se é admin (simulado)
+        const isAdmin = true; // Em produção, viria da autenticação
+
+        // Estado atual
+        let patrocinadorParaExcluir = null;
+
+        // Funções de API (mockadas por enquanto, mas prontas para usar com backend real)
+        async function fetchPatrocinadores() {
+            try {
+                // Em produção, usar:
+                // const response = await fetch(API_BASE_URL, {
+                //     headers: { 'api_key': API_KEY, 'Content-Type': 'application/json' }
+                // });
+                // const data = await response.json();
+                
+                // Mock: retorna dados ordenados por 'ordem'
+                return [...patrocinadoresMock].sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
+            } catch (error) {
+                showToast('Erro ao carregar patrocinadores', 'error');
+                return [];
+            }
+        }
+
+        async function savePatrocinador(patrocinador) {
+            try {
+                // Em produção, usar:
+                // const method = patrocinador.id ? 'PUT' : 'POST';
+                // const url = patrocinador.id ? `${API_BASE_URL}/${patrocinador.id}` : API_BASE_URL;
+                // const response = await fetch(url, {
+                //     method: method,
+                //     headers: { 'api_key': API_KEY, 'Content-Type': 'application/json' },
+                //     body: JSON.stringify(patrocinador)
+                // });
+                
+                // Mock: simular salvamento
+                if (patrocinador.id) {
+                    // Atualizar existente
+                    const index = patrocinadoresMock.findIndex(p => p.id === patrocinador.id);
+                    if (index !== -1) {
+                        patrocinadoresMock[index] = { ...patrocinadoresMock[index], ...patrocinador };
+                    }
+                    showToast('Patrocinador atualizado com sucesso!');
+                } else {
+                    // Criar novo
+                    const newId = Math.max(...patrocinadoresMock.map(p => p.id), 0) + 1;
+                    patrocinadoresMock.push({ ...patrocinador, id: newId });
+                    showToast('Patrocinador criado com sucesso!');
+                }
+                
+                renderizarPatrocinadores();
+                return true;
+            } catch (error) {
+                showToast('Erro ao salvar patrocinador', 'error');
+                return false;
+            }
+        }
+
+        async function deletePatrocinador(id) {
+            try {
+                // Em produção, usar:
+                // await fetch(`${API_BASE_URL}/${id}`, {
+                //     method: 'DELETE',
+                //     headers: { 'api_key': API_KEY }
+                // });
+                
+                // Mock: remover do array
+                patrocinadoresMock = patrocinadoresMock.filter(p => p.id !== id);
+                showToast('Patrocinador excluído com sucesso!');
+                renderizarPatrocinadores();
+                return true;
+            } catch (error) {
+                showToast('Erro ao excluir patrocinador', 'error');
+                return false;
+            }
+        }
+
+        // Renderizar cards
+        function criarPatrocinadorCard(patrocinador) {
+            const ativoClass = patrocinador.ativo ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700';
+            const ativoText = patrocinador.ativo ? 'Ativo' : 'Inativo';
+            
+            return `
+                <div class="patrocinador-card bg-white rounded-2xl shadow-md p-6 border border-slate-100">
+                    <div class="flex items-start gap-4">
+                        <!-- Logo -->
+                        <div class="flex-shrink-0">
+                            <img src="${patrocinador.logo_url}" 
+                                 alt="${patrocinador.nome}" 
+                                 class="w-24 h-24 object-contain rounded-xl bg-slate-50 p-2 border border-slate-200"
+                                 onerror="this.src='https://placehold.co/200x100/1e40af/white?text=Logo'">
+                        </div>
+                        
+                        <!-- Informações -->
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-slate-800 mb-1">${patrocinador.nome}</h3>
+                            
+                            ${patrocinador.descricao ? `
+                                <p class="text-sm text-slate-500 mb-3">${patrocinador.descricao}</p>
+                            ` : ''}
+                            
+                            <div class="grid grid-cols-2 gap-2 text-sm">
+                                <div>
+                                    <span class="text-slate-400">Ordem:</span>
+                                    <span class="ml-1 font-medium text-slate-700">${patrocinador.ordem || 0}</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400">Status:</span>
+                                    <span class="ml-1 px-2 py-0.5 rounded-full text-xs font-medium ${ativoClass}">
+                                        ${ativoText}
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-3">
+                                <a href="${patrocinador.maps_url}" target="_blank" 
+                                   class="inline-flex items-center gap-1 text-sm text-blue-600 hover:text-blue-800">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Ver no Maps →
+                                </a>
+                            </div>
+                            
+                            <!-- Ações (apenas para admin) -->
+                            ${isAdmin ? `
+                                <div class="flex gap-2 mt-4 pt-3 border-t border-slate-100">
+                                    <button onclick="editarPatrocinador(${patrocinador.id})" 
+                                            class="flex-1 px-3 py-1.5 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg text-sm font-medium transition-all">
+                                        <i class="fas fa-edit mr-1"></i>
+                                        Editar
+                                    </button>
+                                    <button onclick="confirmarExclusao(${patrocinador.id})" 
+                                            class="flex-1 px-3 py-1.5 bg-red-50 text-red-600 hover:bg-red-100 rounded-lg text-sm font-medium transition-all">
+                                        <i class="fas fa-trash mr-1"></i>
+                                        Excluir
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function renderizarPatrocinadores() {
+            const patrocinadores = await fetchPatrocinadores();
+            const container = document.getElementById('patrocinadoresContainer');
+            const noResults = document.getElementById('noResultsMessage');
+
+            if (patrocinadores.length === 0) {
+                container.innerHTML = '';
+                noResults.classList.remove('hidden');
+            } else {
+                container.innerHTML = patrocinadores.map(criarPatrocinadorCard).join('');
+                noResults.classList.add('hidden');
+            }
+        }
+
+        // Modal functions
+        function abrirModal(patrocinador = null) {
+            const modal = document.getElementById('patrocinadorModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const form = document.getElementById('patrocinadorForm');
+            
+            if (patrocinador) {
+                modalTitle.textContent = 'Editar Patrocinador';
+                document.getElementById('patrocinadorId').value = patrocinador.id;
+                document.getElementById('nome').value = patrocinador.nome;
+                document.getElementById('logo_url').value = patrocinador.logo_url;
+                document.getElementById('maps_url').value = patrocinador.maps_url;
+                document.getElementById('ordem').value = patrocinador.ordem || 0;
+                document.getElementById('ativo').checked = patrocinador.ativo !== false;
+            } else {
+                modalTitle.textContent = 'Novo Patrocinador';
+                form.reset();
+                document.getElementById('patrocinadorId').value = '';
+                document.getElementById('ordem').value = '0';
+                document.getElementById('ativo').checked = true;
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function fecharModal() {
+            document.getElementById('patrocinadorModal').classList.remove('active');
+        }
+
+        // Exclusão
+        function confirmarExclusao(id) {
+            patrocinadorParaExcluir = id;
+            const patrocinador = patrocinadoresMock.find(p => p.id === id);
+            document.getElementById('deleteMessage').textContent = 
+                `Tem certeza que deseja excluir "${patrocinador?.nome}"?`;
+            document.getElementById('deleteModal').classList.add('active');
+        }
+
+        function fecharDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+            patrocinadorParaExcluir = null;
+        }
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toast.classList.remove('error');
+            if (type === 'error') {
+                toast.classList.add('error');
+                toastMessage.innerHTML = '<i class="fas fa-exclamation-circle mr-2"></i>' + message;
+            } else {
+                toastMessage.innerHTML = '<i class="fas fa-check-circle mr-2"></i>' + message;
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarPatrocinadores();
+
+            // Botões para adicionar
+            document.getElementById('addPatrocinadorBtn').addEventListener('click', () => abrirModal());
+            document.getElementById('emptyStateAddBtn')?.addEventListener('click', () => abrirModal());
+
+            // Fechar modais
+            document.getElementById('closeModalBtn').addEventListener('click', fecharModal);
+            document.getElementById('cancelModalBtn').addEventListener('click', fecharModal);
+            document.getElementById('cancelDeleteBtn').addEventListener('click', fecharDeleteModal);
+
+            // Salvar formulário
+            document.getElementById('patrocinadorForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const patrocinador = {
+                    id: document.getElementById('patrocinadorId').value || null,
+                    nome: document.getElementById('nome').value,
+                    logo_url: document.getElementById('logo_url').value,
+                    maps_url: document.getElementById('maps_url').value,
+                    ordem: parseInt(document.getElementById('ordem').value) || 0,
+                    ativo: document.getElementById('ativo').checked
+                };
+                
+                const success = await savePatrocinador(patrocinador);
+                if (success) {
+                    fecharModal();
+                }
+            });
+
+            // Confirmar exclusão
+            document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+                if (patrocinadorParaExcluir) {
+                    await deletePatrocinador(patrocinadorParaExcluir);
+                    fecharDeleteModal();
+                }
+            });
+
+            // Mobile menu
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIcon = mobileMenuBtn.querySelector('i');
+
+            mobileMenuBtn.addEventListener('click', function() {
+                if (mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.remove('hidden');
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-times');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('fa-times');
+                    menuIcon.classList.add('fa-bars');
+                }
+            });
+
+            // User dropdown
+            const userMenuButton = document.getElementById('userMenuButton');
+            const userDropdown = document.getElementById('userDropdown');
+
+            userMenuButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                userDropdown.classList.toggle('hidden');
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!userMenuButton.contains(e.target) && !userDropdown.contains(e.target)) {
+                    userDropdown.classList.add('hidden');
+                }
+            });
+        });
+
+        // Tornar funções globais para os botões nos cards
+        window.editarPatrocinador = (id) => {
+            const patrocinador = patrocinadoresMock.find(p => p.id === id);
+            abrirModal(patrocinador);
+        };
+
+        window.confirmarExclusao = (id) => {
+            confirmarExclusao(id);
+        };
+    </script>
+</body>
+</html>

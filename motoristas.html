@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Motoristas Disponíveis - CargaSul Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .bg-gradient-custom {
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f8fafc 100%);
+        }
+        
+        .motorista-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .motorista-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .categoria-badge {
+            @apply px-2 py-1 rounded-full text-xs font-medium;
+        }
+    </style>
+</head>
+<body class="bg-gradient-custom min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="relative">
+                        <div class="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all">
+                            <i class="fas fa-truck text-white text-lg"></i>
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full border-2 border-white"></div>
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-800 to-blue-600 bg-clip-text text-transparent">
+                            CargaSul
+                        </h1>
+                        <p class="text-[10px] md:text-xs text-slate-500 -mt-1 tracking-wider">CONNECT</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="index.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-home"></i>
+                        Início
+                    </a>
+                    <a href="cargas.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-truck"></i>
+                        Cargas
+                    </a>
+                    <a href="motoristas.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-blue-50 text-blue-700 transition-all">
+                        <i class="fas fa-user"></i>
+                        Motoristas
+                    </a>
+                    <a href="transportadoras.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-building"></i>
+                        Transportadoras
+                    </a>
+                    <a href="patrocinadores.html" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-handshake"></i>
+                        Colaboradores
+                    </a>
+                    <a href="#" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                        <i class="fas fa-chart-pie"></i>
+                        Meu Painel
+                    </a>
+                </nav>
+
+                <!-- Right Side -->
+                <div class="flex items-center gap-3">
+                    <a href="#" class="hidden sm:flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-lg shadow-orange-500/20 px-4 py-2 rounded-xl text-sm font-medium transition-all">
+                        <i class="fas fa-plus"></i>
+                        Cadastrar Motorista
+                    </a>
+                    
+                    <div class="relative" id="userMenuContainer">
+                        <button id="userMenuButton" class="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-100 transition-all">
+                            <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center text-white text-sm font-semibold">
+                                J
+                            </div>
+                            <i class="fas fa-chevron-down w-4 h-4 text-slate-400 text-xs"></i>
+                        </button>
+                        
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50">
+                            <div class="px-3 py-2">
+                                <p class="text-sm font-medium">João Silva</p>
+                                <p class="text-xs text-slate-500 truncate">joao@email.com</p>
+                            </div>
+                            <div class="border-t border-slate-200 my-1"></div>
+                            <a href="#" class="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 cursor-pointer">
+                                <i class="fas fa-user w-4 h-4"></i>
+                                Meu Painel
+                            </a>
+                            <a href="#" class="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 cursor-pointer">
+                                <i class="fas fa-building w-4 h-4"></i>
+                                Meu Perfil
+                            </a>
+                            <div class="border-t border-slate-200 my-1"></div>
+                            <button class="flex items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-slate-100 w-full text-left">
+                                <i class="fas fa-sign-out-alt w-4 h-4"></i>
+                                Sair
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100">
+                        <i class="fas fa-bars text-slate-600"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden border-t border-slate-200/50 bg-white/95 backdrop-blur-xl hidden">
+            <nav class="px-4 py-4 space-y-1">
+                <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fas fa-home text-slate-500"></i>
+                    Início
+                </a>
+                <a href="cargas.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fas fa-truck text-slate-500"></i>
+                    Cargas
+                </a>
+                <a href="motoristas.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-50 text-blue-700">
+                    <i class="fas fa-user"></i>
+                    Motoristas
+                </a>
+                <a href="transportadoras.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fas fa-building text-slate-500"></i>
+                    Transportadoras
+                </a>
+                <a href="patrocinadores.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fas fa-handshake text-slate-500"></i>
+                    Colaboradores
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fas fa-chart-pie text-slate-500"></i>
+                    Meu Painel
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-orange-50 text-orange-700">
+                    <i class="fas fa-plus"></i>
+                    Cadastrar Motorista
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+        
+        <!-- Breadcrumb -->
+        <div class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+            <a href="index.html" class="hover:text-blue-600">Início</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <span class="text-slate-800 font-medium">Motoristas</span>
+        </div>
+
+        <!-- Cabeçalho -->
+        <div class="mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800">Motoristas Disponíveis</h1>
+            <p class="text-slate-600 mt-2">Encontre motoristas verificados no Paraná e Santa Catarina</p>
+        </div>
+
+        <!-- Filtros -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                <div class="col-span-1 md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-700 mb-2">
+                        <i class="fas fa-search text-slate-400 mr-1"></i>
+                        Buscar
+                    </label>
+                    <input type="text" id="searchInput"
+                           placeholder="Buscar por nome, CPF ou cidade..." 
+                           class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">
+                        <i class="fas fa-id-card text-slate-400 mr-1"></i>
+                        Categoria CNH
+                    </label>
+                    <select id="categoriaFilter" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="">Todas as categorias</option>
+                        <option value="C">Categoria C</option>
+                        <option value="D">Categoria D</option>
+                        <option value="E">Categoria E</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">
+                        <i class="fas fa-truck text-slate-400 mr-1"></i>
+                        Tipo de Veículo
+                    </label>
+                    <select id="veiculoFilter" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="">Todos os tipos</option>
+                        <option value="truck">Truck</option>
+                        <option value="carreta">Carreta</option>
+                        <option value="bitrem">Bitrem</option>
+                        <option value="rodotrem">Rodotrem</option>
+                        <option value="toco">Toco</option>
+                        <option value="van">Van</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">
+                        <i class="fas fa-map-marker-alt text-slate-400 mr-1"></i>
+                        Estado
+                    </label>
+                    <select id="estadoFilter" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="">Todos os Estados</option>
+                        <option value="PR">Paraná</option>
+                        <option value="SC">Santa Catarina</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center mt-4 pt-4 border-t border-slate-200">
+                <button id="clearFilters" class="text-sm text-slate-500 hover:text-slate-700">
+                    <i class="fas fa-times mr-1"></i>
+                    Limpar Filtros
+                </button>
+                <span class="text-sm text-slate-500" id="resultCount">Carregando...</span>
+            </div>
+        </div>
+
+        <!-- Lista de Motoristas -->
+        <div id="motoristasContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+
+        <!-- Mensagem de Nenhum Motorista -->
+        <div id="noResultsMessage" class="text-center py-16 bg-white rounded-2xl shadow-sm hidden">
+            <div class="w-24 h-24 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-user-slash text-slate-400 text-4xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-slate-700 mb-2">Nenhum motorista encontrado</h3>
+            <p class="text-slate-500 mb-6">Tente ajustar seus filtros ou verificar novamente mais tarde</p>
+            <a href="#" class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-3 rounded-xl font-medium shadow-lg shadow-orange-500/30">
+                <i class="fas fa-plus"></i>
+                Cadastrar Novo Motorista
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer com Patrocinadores -->
+    <footer class="bg-slate-900 text-slate-400">
+        <!-- Seção de Colaboradores/Patrocinadores -->
+        <div class="bg-slate-800 border-t border-slate-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <h4 class="text-white font-semibold text-center text-2xl mb-8">Colaboradores</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Patrocinador 1 - Bavaresco -->
+                    <div class="bg-slate-700/50 rounded-2xl p-6 hover:bg-slate-700 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-20 h-20 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center shadow-lg">
+                                <span class="text-white font-bold text-2xl">B</span>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold text-xl">Bavaresco</h5>
+                                <p class="text-sm text-slate-300">SUPERMERCADOS</p>
+                                <p class="text-xs text-slate-400 mt-1">VINHO DE MAR FERROL & VINHO FOR MINORO</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-xs text-slate-400">Ordem: 1 • Status: Ativo</span>
+                            <a href="#" class="text-blue-400 hover:text-blue-300 text-sm flex items-center gap-1">
+                                Ver no Maps <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Patrocinador 2 - Ipiranga -->
+                    <div class="bg-slate-700/50 rounded-2xl p-6 hover:bg-slate-700 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-20 h-20 bg-gradient-to-br from-orange-600 to-orange-800 rounded-xl flex items-center justify-center shadow-lg">
+                                <span class="text-white font-bold text-2xl">I</span>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold text-xl">Ipiranga</h5>
+                                <p class="text-sm text-slate-300">Lavanderia & Posto</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-xs text-slate-400">Ordem: 2 • Status: Ativo</span>
+                            <a href="#" class="text-blue-400 hover:text-blue-300 text-sm flex items-center gap-1">
+                                Ver no Maps <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Patrocinador 3 - Transportes Sul -->
+                    <div class="bg-slate-700/50 rounded-2xl p-6 hover:bg-slate-700 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-20 h-20 bg-gradient-to-br from-green-600 to-green-800 rounded-xl flex items-center justify-center shadow-lg">
+                                <span class="text-white font-bold text-2xl">T</span>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold text-xl">Transportes Sul</h5>
+                                <p class="text-sm text-slate-300">LOGÍSTICA</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-xs text-slate-400">Ordem: 3 • Status: Ativo</span>
+                            <a href="#" class="text-blue-400 hover:text-blue-300 text-sm flex items-center gap-1">
+                                Ver no Maps <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Link para gerenciar patrocinadores -->
+                <div class="text-center mt-8">
+                    <a href="patrocinadores.html" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-medium transition-all">
+                        <i class="fas fa-cog"></i>
+                        Ver todos os Colaboradores
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer inferior -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-truck text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">CargaSul Connect</h3>
+                            <p class="text-xs text-slate-500">Conectando o Sul</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md">
+                        Plataforma regional de fretes conectando transportadoras e caminhoneiros 
+                        do Paraná e Santa Catarina com eficiência e confiança.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="cargas.html" class="hover:text-white transition-colors">Buscar Cargas</a></li>
+                        <li><a href="motoristas.html" class="hover:text-white transition-colors">Motoristas</a></li>
+                        <li><a href="transportadoras.html" class="hover:text-white transition-colors">Transportadoras</a></li>
+                        <li><a href="patrocinadores.html" class="hover:text-white transition-colors">Colaboradores</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contato</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>contato@cargasul.com.br</li>
+                        <li>(41) 99999-0000</li>
+                        <li>Paranaguá - PR</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-sm">
+                <p>© 2026 CargaSul Connect. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dados mockados de motoristas
+        const motoristasMock = [
+            {
+                id: 1,
+                nome_completo: "Carlos Alberto Silva",
+                cpf: "123.456.789-00",
+                telefone: "(41) 99876-5432",
+                email: "carlos.silva@email.com",
+                cnh_numero: "12345678900",
+                cnh_categoria: "E",
+                cnh_validade: "2025-12-31",
+                rntrc: "SP123456",
+                tipo_veiculo: "carreta",
+                experiencia_anos: 12,
+                disponibilidade: "Imediata"
+            },
+            {
+                id: 2,
+                nome_completo: "João Ferreira dos Santos",
+                cpf: "987.654.321-00",
+                telefone: "(47) 98765-4321",
+                email: "joao.santos@email.com",
+                cnh_numero: "98765432100",
+                cnh_categoria: "D",
+                cnh_validade: "2024-08-15",
+                rntrc: "SC789012",
+                tipo_veiculo: "truck",
+                experiencia_anos: 8,
+                disponibilidade: "Próxima semana"
+            },
+            {
+                id: 3,
+                nome_completo: "Antônio Rodrigues",
+                cpf: "456.789.123-00",
+                telefone: "(42) 99888-7766",
+                email: "antonio.r@email.com",
+                cnh_numero: "45678912300",
+                cnh_categoria: "E",
+                cnh_validade: "2026-03-20",
+                rntrc: "PR345678",
+                tipo_veiculo: "bitrem",
+                experiencia_anos: 15,
+                disponibilidade: "Imediata"
+            },
+            {
+                id: 4,
+                nome_completo: "Marcos Paulo Oliveira",
+                cpf: "789.123.456-00",
+                telefone: "(48) 99999-8877",
+                email: "marcos.oliveira@email.com",
+                cnh_numero: "78912345600",
+                cnh_categoria: "C",
+                cnh_validade: "2024-11-10",
+                rntrc: "SC901234",
+                tipo_veiculo: "toco",
+                experiencia_anos: 5,
+                disponibilidade: "Próxima semana"
+            },
+            {
+                id: 5,
+                nome_completo: "Pedro Henrique Souza",
+                cpf: "321.654.987-00",
+                telefone: "(44) 99777-6655",
+                email: "pedro.souza@email.com",
+                cnh_numero: "32165498700",
+                cnh_categoria: "E",
+                cnh_validade: "2025-05-30",
+                rntrc: "PR567890",
+                tipo_veiculo: "rodotrem",
+                experiencia_anos: 10,
+                disponibilidade: "Imediata"
+            }
+        ];
+
+        function getCategoriaLabel(categoria) {
+            return `Categoria ${categoria}`;
+        }
+
+        function getTipoVeiculoLabel(tipo) {
+            const tipos = {
+                'truck': 'Truck', 'carreta': 'Carreta', 'bitrem': 'Bitrem',
+                'rodotrem': 'Rodotrem', 'toco': 'Toco', 'van': 'Van'
+            };
+            return tipos[tipo] || tipo;
+        }
+
+        function verificarValidadeCNH(validade) {
+            const hoje = new Date();
+            const dataValidade = new Date(validade);
+            const diasRestantes = Math.floor((dataValidade - hoje) / (1000 * 60 * 60 * 24));
+            
+            if (diasRestantes < 0) return { status: 'vencida', cor: 'bg-red-100 text-red-700' };
+            else if (diasRestantes < 30) return { status: 'proximo-vencimento', cor: 'bg-yellow-100 text-yellow-700' };
+            else return { status: 'valida', cor: 'bg-green-100 text-green-700' };
+        }
+
+        function criarMotoristaCard(motorista) {
+            const validadeStatus = verificarValidadeCNH(motorista.cnh_validade);
+            const dataValidade = new Date(motorista.cnh_validade).toLocaleDateString('pt-BR');
+            
+            return `
+                <div class="motorista-card bg-white rounded-2xl shadow-md p-6 border border-slate-100">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+                                ${motorista.nome_completo.split(' ').map(n => n[0]).join('').substring(0,2)}
+                            </div>
+                        </div>
+                        
+                        <div class="flex-1">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800">${motorista.nome_completo}</h3>
+                                    <p class="text-sm text-slate-500">RNTRC: ${motorista.rntrc}</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="categoria-badge ${validadeStatus.cor}">CNH ${motorista.cnh_categoria}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-3 mt-2 text-sm">
+                                <div class="flex items-center gap-1 text-slate-600">
+                                    <i class="fas fa-phone text-blue-500 text-xs"></i> ${motorista.telefone}
+                                </div>
+                                <div class="flex items-center gap-1 text-slate-600">
+                                    <i class="fas fa-envelope text-blue-500 text-xs"></i> ${motorista.email}
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-2 mt-3">
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-truck text-slate-400 text-sm"></i>
+                                    <span class="text-sm text-slate-600">${getTipoVeiculoLabel(motorista.tipo_veiculo)}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-id-card text-slate-400 text-sm"></i>
+                                    <span class="text-sm text-slate-600">CNH: ${dataValidade}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-star text-slate-400 text-sm"></i>
+                                    <span class="text-sm text-slate-600">${motorista.experiencia_anos} anos</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-clock text-slate-400 text-sm"></i>
+                                    <span class="text-sm text-green-600 font-medium">${motorista.disponibilidade}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-2 mt-4">
+                                <button class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-all">Ver Perfil</button>
+                                <button class="px-4 py-2 border border-blue-600 text-blue-600 hover:bg-blue-50 rounded-lg text-sm font-medium transition-all">
+                                    <i class="fab fa-whatsapp"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        let filtros = { busca: '', categoria: '', veiculo: '', estado: '' };
+
+        function filtrarMotoristas() {
+            return motoristasMock.filter(motorista => {
+                if (filtros.busca) {
+                    const buscaLower = filtros.busca.toLowerCase();
+                    if (!motorista.nome_completo.toLowerCase().includes(buscaLower) &&
+                        !motorista.cpf.includes(buscaLower)) return false;
+                }
+                if (filtros.categoria && motorista.cnh_categoria !== filtros.categoria) return false;
+                if (filtros.veiculo && motorista.tipo_veiculo !== filtros.veiculo) return false;
+                if (filtros.estado) {
+                    const dddPR = ['41', '42', '43', '44', '45', '46'];
+                    const dddSC = ['47', '48', '49'];
+                    const telefoneDDD = motorista.telefone.substring(1, 3);
+                    if (filtros.estado === 'PR' && !dddPR.includes(telefoneDDD)) return false;
+                    if (filtros.estado === 'SC' && !dddSC.includes(telefoneDDD)) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderizarMotoristas() {
+            const motoristasFiltrados = filtrarMotoristas();
+            const container = document.getElementById('motoristasContainer');
+            const noResults = document.getElementById('noResultsMessage');
+            const resultCount = document.getElementById('resultCount');
+
+            if (motoristasFiltrados.length === 0) {
+                container.innerHTML = '';
+                noResults.classList.remove('hidden');
+                resultCount.textContent = 'Mostrando 0 motoristas';
+            } else {
+                container.innerHTML = motoristasFiltrados.map(criarMotoristaCard).join('');
+                noResults.classList.add('hidden');
+                resultCount.textContent = `Mostrando ${motoristasFiltrados.length} motorista${motoristasFiltrados.length > 1 ? 's' : ''}`;
+            }
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            filtros.busca = e.target.value;
+            renderizarMotoristas();
+        });
+
+        document.getElementById('categoriaFilter').addEventListener('change', (e) => {
+            filtros.categoria = e.target.value;
+            renderizarMotoristas();
+        });
+
+        document.getElementById('veiculoFilter').addEventListener('change', (e) => {
+            filtros.veiculo = e.target.value;
+            renderizarMotoristas();
+        });
+
+        document.getElementById('estadoFilter').addEventListener('change', (e) => {
+            filtros.estado = e.target.value;
+            renderizarMotoristas();
+        });
+
+        document.getElementById('clearFilters').addEventListener('click', () => {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoriaFilter').value = '';
+            document.getElementById('veiculoFilter').value = '';
+            document.getElementById('estadoFilter').value = '';
+            filtros = { busca: '', categoria: '', veiculo: '', estado: '' };
+            renderizarMotoristas();
+        });
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = mobileMenuBtn.querySelector('i');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // User dropdown
+        const userMenuButton = document.getElementById('userMenuButton');
+        const userDropdown = document.getElementById('userDropdown');
+
+        userMenuButton.addEventListener('click', function(e) {
+            e.stopPropagation();
+            userDropdown.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!userMenuButton.contains(e.target) && !userDropdown.contains(e.target)) {
+                userDropdown.classList.add('hidden');
+            }
+        });
+
+        renderizarMotoristas();
+    </script>
+</body>
+</html>
